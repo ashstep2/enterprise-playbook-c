@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,272 +25,246 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
+    html, body { height: 100%; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
     .tab-active { border-bottom: 2px solid #D97757; color: #5a2d22; font-weight: 600; }
     .tab-inactive { border-bottom: 2px solid transparent; color: #94a3b8; }
     .tab-inactive:hover { color: #64748b; border-color: #e2e8f0; }
-    .bar-chart-col { transition: height 0.4s ease-out; }
-    .api-pill { font-size: 9px; letter-spacing: 0.02em; }
-    .fade-in { animation: fadeIn 0.3s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .api-pill { font-size: 8px; letter-spacing: 0.02em; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar { width: 3px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
   </style>
 </head>
-<body class="bg-[#f5f4f2] min-h-screen flex flex-col antialiased">
+<body class="bg-[#f5f4f2] h-full flex flex-col antialiased">
 
   <!-- Header -->
   <header class="bg-white border-b border-slate-200/80 shrink-0">
-    <div class="max-w-[1440px] mx-auto px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claude-400 to-claude-600 flex items-center justify-center shadow-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="white" opacity="0.9"/></svg>
+    <div class="max-w-[1440px] mx-auto px-5 py-1.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claude-400 to-claude-600 flex items-center justify-center">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="white" opacity="0.9"/></svg>
         </div>
         <div>
-          <div class="flex items-center gap-2.5">
-            <h1 class="text-sm font-bold text-slate-900">Enterprise Governance Console</h1>
-            <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full ring-1 ring-indigo-100">Enterprise Plan</span>
-            <div class="flex items-center gap-1 bg-emerald-50 px-1.5 py-0.5 rounded-full">
-              <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-slow"></div>
-              <span class="text-[10px] font-medium text-emerald-700">Live</span>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xs font-bold text-slate-900">Enterprise Governance Console</h1>
+            <span class="text-[8px] font-semibold bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded-full ring-1 ring-indigo-100">Enterprise</span>
+            <div class="flex items-center gap-1 bg-emerald-50 px-1 py-0.5 rounded-full">
+              <div class="w-1 h-1 rounded-full bg-emerald-500 pulse-slow"></div>
+              <span class="text-[8px] font-medium text-emerald-700">Live</span>
             </div>
           </div>
-          <p class="text-[10px] text-slate-400 mt-0.5">Acme Corp &middot; org_2xK9mN4pL &middot; 47 developers &middot; 4 workspaces</p>
+          <p class="text-[9px] text-slate-400">Acme Corp &middot; org_2xK9mN4pL &middot; 47 developers &middot; 4 workspaces</p>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200/80">
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="text-xs text-slate-600 font-medium">Mar 24 - Apr 7, 2026</span>
+        <div class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded border border-slate-200/80">
+          <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[10px] text-slate-600 font-medium">Mar 24 - Apr 7, 2026</span>
         </div>
-        <div class="flex items-center gap-1.5 text-xs text-slate-400">
-          <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
-          SSO Active
-        </div>
+        <div class="flex items-center gap-1 text-[9px] text-slate-400"><div class="w-1 h-1 rounded-full bg-emerald-400"></div>SSO Active</div>
+        <div class="flex items-center gap-1 text-[9px] text-slate-400"><div class="w-1 h-1 rounded-full bg-sky-400"></div>SOC 2</div>
       </div>
     </div>
-
     <!-- Tabs -->
-    <div class="max-w-[1440px] mx-auto px-6 flex gap-6">
-      <button onclick="switchTab('usage')" id="tab-usage" class="tab-active pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer">Usage & Cost Analytics</button>
-      <button onclick="switchTab('devs')" id="tab-devs" class="tab-inactive pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer">Developer Activity</button>
+    <div class="max-w-[1440px] mx-auto px-5 flex gap-5">
+      <button onclick="switchTab('usage')" id="tab-usage" class="tab-active pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer">Usage & Cost Analytics</button>
+      <button onclick="switchTab('devs')" id="tab-devs" class="tab-inactive pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer">Developer Activity</button>
     </div>
   </header>
 
   <!-- ============================================================ -->
-  <!-- TAB 1: USAGE & COST ANALYTICS -->
+  <!-- TAB 1: USAGE & COST -->
   <!-- ============================================================ -->
-  <main id="panel-usage" class="flex-1 fade-in">
-    <div class="max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-4">
+  <div id="panel-usage" class="flex-1 min-h-0 fade-in">
+    <div class="max-w-[1440px] mx-auto px-5 py-2.5 h-full flex flex-col gap-2">
 
       <!-- KPI Row -->
-      <div class="grid grid-cols-5 gap-3">
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Monthly Spend</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">$8,417</p>
-          <p class="text-[10px] text-emerald-600 font-medium mt-0.5">-12.3% vs last month</p>
+      <div class="grid grid-cols-5 gap-2 shrink-0">
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Monthly Spend</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">$8,417</p>
+          <p class="text-[9px] text-emerald-600 font-medium">-12.3% vs last month</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Daily Burn Rate</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">$601</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">$12.79/dev/day avg</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Daily Burn Rate</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">$601</p>
+          <p class="text-[9px] text-slate-400">$12.79/dev/day avg</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Cache Hit Rate</p>
-          <p class="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">37.2%</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">$3,140 saved this month</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Cache Hit Rate</p>
+          <p class="text-lg font-extrabold text-emerald-600 tabular-nums leading-tight">37.2%</p>
+          <p class="text-[9px] text-slate-400">$3,140 saved this month</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Total Tokens</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">284M</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">196M in / 88M out</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Total Tokens</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">284M</p>
+          <p class="text-[9px] text-slate-400">196M in / 88M out</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Budget Utilization</p>
-          <div class="flex items-end gap-2 mt-1">
-            <p class="text-2xl font-extrabold text-slate-900 tabular-nums">56%</p>
-            <p class="text-xs text-slate-400 pb-0.5">of $15,000</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Budget Used</p>
+          <div class="flex items-baseline gap-1.5">
+            <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">56%</p>
+            <p class="text-[9px] text-slate-400">of $15K</p>
           </div>
-          <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2">
-            <div class="h-1.5 rounded-full bg-claude-500" style="width: 56%"></div>
-          </div>
+          <div class="w-full bg-slate-100 rounded-full h-1 mt-1"><div class="h-1 rounded-full bg-claude-500" style="width: 56%"></div></div>
         </div>
       </div>
 
-      <!-- Row 2: Daily usage chart + Cost by model -->
-      <div class="grid grid-cols-12 gap-4">
-
-        <!-- Daily Token Usage (8 col) -->
-        <div class="col-span-8 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
+      <!-- Row 2: Chart + Model costs -->
+      <div class="grid grid-cols-12 gap-2 flex-1 min-h-0">
+        <!-- Daily Token Usage -->
+        <div class="col-span-8 bg-white rounded-lg border border-slate-200/60 p-3 flex flex-col min-h-0">
+          <div class="flex items-center justify-between mb-2 shrink-0">
             <div>
-              <h2 class="text-sm font-semibold text-slate-800">Daily Token Usage</h2>
-              <p class="text-[10px] text-slate-400 mt-0.5">Input (uncached + cached) and output tokens per day</p>
+              <h2 class="text-[11px] font-semibold text-slate-800">Daily Token Usage</h2>
+              <p class="text-[8px] text-slate-400">Stacked by token type per day</p>
             </div>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">GET /v1/organizations/usage_report/messages?bucket_width=1d</span>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">GET /v1/organizations/usage_report/messages?bucket_width=1d</span>
           </div>
-          <!-- Chart -->
-          <div class="flex items-end gap-1 h-40" id="daily-chart">
-            <!-- Rendered by JS -->
-          </div>
-          <div class="flex items-center gap-4 mt-3 pt-3 border-t border-slate-100">
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-slate-700"></div><span class="text-[10px] text-slate-500">Uncached Input</span></div>
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-indigo-400"></div><span class="text-[10px] text-slate-500">Cache Read</span></div>
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-violet-300"></div><span class="text-[10px] text-slate-500">Cache Creation</span></div>
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-claude-400"></div><span class="text-[10px] text-slate-500">Output</span></div>
+          <div class="flex items-end gap-[3px] flex-1 min-h-0" id="daily-chart"></div>
+          <div class="flex items-center gap-3 mt-1.5 pt-1.5 border-t border-slate-100 shrink-0">
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-slate-700"></div><span class="text-[8px] text-slate-500">uncached_input</span></div>
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-indigo-400"></div><span class="text-[8px] text-slate-500">cache_read</span></div>
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-violet-300"></div><span class="text-[8px] text-slate-500">cache_creation</span></div>
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-claude-400"></div><span class="text-[8px] text-slate-500">output</span></div>
           </div>
         </div>
 
-        <!-- Cost by Model (4 col) -->
-        <div class="col-span-4 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Cost by Model</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">group_by[]=model</span>
+        <!-- Cost by Model -->
+        <div class="col-span-4 bg-white rounded-lg border border-slate-200/60 p-3 flex flex-col min-h-0">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <h2 class="text-[11px] font-semibold text-slate-800">Cost by Model</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">group_by[]=model</span>
           </div>
-          <div class="space-y-4">
-            <!-- Sonnet -->
+          <div class="space-y-3 flex-1">
             <div>
-              <div class="flex justify-between items-baseline mb-1">
-                <div>
-                  <span class="text-xs font-semibold text-slate-700">Sonnet 4.6</span>
-                  <span class="text-[10px] text-slate-400 ml-1.5 font-mono">$3 / $15</span>
-                </div>
-                <span class="text-xs font-bold text-slate-800 tabular-nums">$4,892</span>
+              <div class="flex justify-between items-baseline mb-0.5">
+                <div><span class="text-[11px] font-semibold text-slate-700">Sonnet 4.6</span><span class="text-[8px] text-slate-400 ml-1 font-mono">$3/$15</span></div>
+                <span class="text-[11px] font-bold tabular-nums">$4,892</span>
               </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="h-2 rounded-full bg-sky-500" style="width: 58%"></div>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-1">162M tokens &middot; 58% of spend</p>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-sky-500" style="width: 58%"></div></div>
+              <p class="text-[8px] text-slate-400 mt-0.5">162M tokens &middot; 58%</p>
             </div>
-            <!-- Opus -->
             <div>
-              <div class="flex justify-between items-baseline mb-1">
-                <div>
-                  <span class="text-xs font-semibold text-slate-700">Opus 4.6</span>
-                  <span class="text-[10px] text-slate-400 ml-1.5 font-mono">$5 / $25</span>
-                </div>
-                <span class="text-xs font-bold text-slate-800 tabular-nums">$2,683</span>
+              <div class="flex justify-between items-baseline mb-0.5">
+                <div><span class="text-[11px] font-semibold text-slate-700">Opus 4.6</span><span class="text-[8px] text-slate-400 ml-1 font-mono">$5/$25</span></div>
+                <span class="text-[11px] font-bold tabular-nums">$2,683</span>
               </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="h-2 rounded-full bg-violet-500" style="width: 32%"></div>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-1">68M tokens &middot; 32% of spend</p>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-violet-500" style="width: 32%"></div></div>
+              <p class="text-[8px] text-slate-400 mt-0.5">68M tokens &middot; 32%</p>
             </div>
-            <!-- Haiku -->
             <div>
-              <div class="flex justify-between items-baseline mb-1">
-                <div>
-                  <span class="text-xs font-semibold text-slate-700">Haiku 4.5</span>
-                  <span class="text-[10px] text-slate-400 ml-1.5 font-mono">$1 / $5</span>
-                </div>
-                <span class="text-xs font-bold text-slate-800 tabular-nums">$842</span>
+              <div class="flex justify-between items-baseline mb-0.5">
+                <div><span class="text-[11px] font-semibold text-slate-700">Haiku 4.5</span><span class="text-[8px] text-slate-400 ml-1 font-mono">$1/$5</span></div>
+                <span class="text-[11px] font-bold tabular-nums">$842</span>
               </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div class="h-2 rounded-full bg-teal-500" style="width: 10%"></div>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-1">54M tokens &middot; 10% of spend</p>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-teal-500" style="width: 10%"></div></div>
+              <p class="text-[8px] text-slate-400 mt-0.5">54M tokens &middot; 10%</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Row 3: Cost by Workspace + Service Tier + Token Breakdown -->
-      <div class="grid grid-cols-12 gap-4">
-
-        <!-- Cost by Workspace -->
-        <div class="col-span-5 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Cost by Workspace</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">group_by[]=workspace_id</span>
+      <!-- Row 3: Workspace + Service Tier + Tokens -->
+      <div class="grid grid-cols-12 gap-2 shrink-0">
+        <!-- Workspace -->
+        <div class="col-span-5 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Cost by Workspace</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">group_by[]=workspace_id</span>
           </div>
-          <div class="space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-8 rounded-full bg-sky-500"></div>
-              <div class="flex-1">
-                <div class="flex justify-between"><span class="text-xs font-medium text-slate-700">Engineering</span><span class="text-xs font-bold tabular-nums text-slate-800">$5,050</span></div>
-                <div class="w-full bg-slate-100 rounded-full h-1 mt-1"><div class="h-1 rounded-full bg-sky-500" style="width: 60%"></div></div>
-                <p class="text-[10px] text-slate-400 mt-0.5">wrkspc_eng01 &middot; 28 devs &middot; 60%</p>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-6 rounded-full bg-sky-500 shrink-0"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between"><span class="text-[10px] font-medium text-slate-700">Engineering</span><span class="text-[10px] font-bold tabular-nums">$5,050</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-1 mt-0.5"><div class="h-1 rounded-full bg-sky-500" style="width: 60%"></div></div>
+                <p class="text-[8px] text-slate-400">wrkspc_eng01 &middot; 28 devs &middot; 60%</p>
               </div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-8 rounded-full bg-violet-500"></div>
-              <div class="flex-1">
-                <div class="flex justify-between"><span class="text-xs font-medium text-slate-700">Data Science</span><span class="text-xs font-bold tabular-nums text-slate-800">$1,683</span></div>
-                <div class="w-full bg-slate-100 rounded-full h-1 mt-1"><div class="h-1 rounded-full bg-violet-500" style="width: 20%"></div></div>
-                <p class="text-[10px] text-slate-400 mt-0.5">wrkspc_ds02 &middot; 11 devs &middot; 20%</p>
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-6 rounded-full bg-violet-500 shrink-0"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between"><span class="text-[10px] font-medium text-slate-700">Data Science</span><span class="text-[10px] font-bold tabular-nums">$1,683</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-1 mt-0.5"><div class="h-1 rounded-full bg-violet-500" style="width: 20%"></div></div>
+                <p class="text-[8px] text-slate-400">wrkspc_ds02 &middot; 11 devs &middot; 20%</p>
               </div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-8 rounded-full bg-amber-500"></div>
-              <div class="flex-1">
-                <div class="flex justify-between"><span class="text-xs font-medium text-slate-700">Security</span><span class="text-xs font-bold tabular-nums text-slate-800">$842</span></div>
-                <div class="w-full bg-slate-100 rounded-full h-1 mt-1"><div class="h-1 rounded-full bg-amber-500" style="width: 10%"></div></div>
-                <p class="text-[10px] text-slate-400 mt-0.5">wrkspc_sec03 &middot; 4 devs &middot; 10%</p>
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-6 rounded-full bg-amber-500 shrink-0"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between"><span class="text-[10px] font-medium text-slate-700">Security</span><span class="text-[10px] font-bold tabular-nums">$842</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-1 mt-0.5"><div class="h-1 rounded-full bg-amber-500" style="width: 10%"></div></div>
+                <p class="text-[8px] text-slate-400">wrkspc_sec03 &middot; 4 devs &middot; 10%</p>
               </div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-8 rounded-full bg-emerald-500"></div>
-              <div class="flex-1">
-                <div class="flex justify-between"><span class="text-xs font-medium text-slate-700">Product</span><span class="text-xs font-bold tabular-nums text-slate-800">$842</span></div>
-                <div class="w-full bg-slate-100 rounded-full h-1 mt-1"><div class="h-1 rounded-full bg-emerald-500" style="width: 10%"></div></div>
-                <p class="text-[10px] text-slate-400 mt-0.5">wrkspc_prod04 &middot; 4 devs &middot; 10%</p>
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-6 rounded-full bg-emerald-500 shrink-0"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between"><span class="text-[10px] font-medium text-slate-700">Product</span><span class="text-[10px] font-bold tabular-nums">$842</span></div>
+                <div class="w-full bg-slate-100 rounded-full h-1 mt-0.5"><div class="h-1 rounded-full bg-emerald-500" style="width: 10%"></div></div>
+                <p class="text-[8px] text-slate-400">wrkspc_prod04 &middot; 4 devs &middot; 10%</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Service Tier -->
-        <div class="col-span-3 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Service Tier</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">group_by[]=service_tier</span>
+        <!-- Service Tier + Rate Limits -->
+        <div class="col-span-3 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Service Tier</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">service_tier</span>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-1.5">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">Standard</span><span class="text-xs font-semibold tabular-nums">$5,892</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-slate-600" style="width: 70%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">70% &middot; Real-time requests</p>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">Standard</span><span class="text-[10px] font-semibold tabular-nums">$5,892 <span class="text-slate-400 font-normal">70%</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-slate-600" style="width: 70%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">Batch</span><span class="text-xs font-semibold tabular-nums">$1,683</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-indigo-500" style="width: 20%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">20% &middot; 50% discount</p>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">Batch</span><span class="text-[10px] font-semibold tabular-nums">$1,683 <span class="text-slate-400 font-normal">20%</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-indigo-500" style="width: 20%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">Priority</span><span class="text-xs font-semibold tabular-nums">$842</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-claude-500" style="width: 10%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">10% &middot; Guaranteed capacity</p>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">Priority</span><span class="text-[10px] font-semibold tabular-nums">$842 <span class="text-slate-400 font-normal">10%</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-claude-500" style="width: 10%"></div></div>
             </div>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-100">
+            <p class="text-[8px] text-red-500 font-medium flex items-center gap-0.5">
+              <svg class="w-2.5 h-2.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+              Sonnet 4.6 at 87% rate limit (3,120/4,000 RPM)
+            </p>
           </div>
         </div>
 
-        <!-- Token Type Breakdown -->
-        <div class="col-span-4 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Token Breakdown</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">usage_report fields</span>
+        <!-- Token Breakdown -->
+        <div class="col-span-4 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Token Breakdown</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">usage_report fields</span>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-1.5">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">uncached_input_tokens</span><span class="text-xs font-semibold tabular-nums font-mono">123.4M</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-slate-700" style="width: 43%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[9px] text-slate-500 font-mono">uncached_input_tokens</span><span class="text-[9px] font-semibold tabular-nums font-mono">123.4M</span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-slate-700" style="width: 43%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">cache_read_input_tokens</span><span class="text-xs font-semibold tabular-nums font-mono">52.8M</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-indigo-400" style="width: 19%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[9px] text-slate-500 font-mono">cache_read_input_tokens</span><span class="text-[9px] font-semibold tabular-nums font-mono">52.8M</span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-indigo-400" style="width: 19%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">cache_creation_tokens</span><span class="text-xs font-semibold tabular-nums font-mono">19.8M</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-violet-300" style="width: 7%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[9px] text-slate-500 font-mono">cache_creation_tokens</span><span class="text-[9px] font-semibold tabular-nums font-mono">19.8M</span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-violet-300" style="width: 7%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">output_tokens</span><span class="text-xs font-semibold tabular-nums font-mono">88.0M</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-claude-400" style="width: 31%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[9px] text-slate-500 font-mono">output_tokens</span><span class="text-[9px] font-semibold tabular-nums font-mono">88.0M</span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1"><div class="h-1 rounded-full bg-claude-400" style="width: 31%"></div></div>
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <div class="flex justify-between text-[10px]">
+          <div class="mt-1.5 pt-1.5 border-t border-slate-100">
+            <div class="flex justify-between text-[8px]">
               <span class="text-slate-400">Cache efficiency</span>
               <span class="font-semibold text-emerald-600">cache_read / (uncached + cache_read) = 37.2%</span>
             </div>
@@ -298,234 +272,155 @@
         </div>
       </div>
 
-      <!-- Bottom: Spend Limit & Rate Limits -->
-      <div class="grid grid-cols-12 gap-4">
-        <div class="col-span-6 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold text-slate-800">Workspace Spend Limits</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">GET /v1/organizations/cost_report</span>
-          </div>
-          <table class="w-full text-xs">
-            <thead><tr class="border-b border-slate-100">
-              <th class="text-left py-2 text-[10px] font-semibold text-slate-400 uppercase">Workspace</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Spend</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Limit</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Utilization</th>
-              <th class="w-24 py-2"></th>
-            </tr></thead>
-            <tbody class="divide-y divide-slate-50">
-              <tr><td class="py-2 font-medium text-slate-700">Engineering</td><td class="text-right tabular-nums">$5,050</td><td class="text-right tabular-nums text-slate-400">$8,000</td><td class="text-right"><span class="font-semibold text-amber-600">63%</span></td><td class="pl-3"><div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-amber-400" style="width: 63%"></div></div></td></tr>
-              <tr><td class="py-2 font-medium text-slate-700">Data Science</td><td class="text-right tabular-nums">$1,683</td><td class="text-right tabular-nums text-slate-400">$3,000</td><td class="text-right"><span class="font-semibold text-emerald-600">56%</span></td><td class="pl-3"><div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-emerald-400" style="width: 56%"></div></div></td></tr>
-              <tr><td class="py-2 font-medium text-slate-700">Security</td><td class="text-right tabular-nums">$842</td><td class="text-right tabular-nums text-slate-400">$2,000</td><td class="text-right"><span class="font-semibold text-emerald-600">42%</span></td><td class="pl-3"><div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-emerald-400" style="width: 42%"></div></div></td></tr>
-              <tr><td class="py-2 font-medium text-slate-700">Product</td><td class="text-right tabular-nums">$842</td><td class="text-right tabular-nums text-slate-400">$2,000</td><td class="text-right"><span class="font-semibold text-emerald-600">42%</span></td><td class="pl-3"><div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-emerald-400" style="width: 42%"></div></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="col-span-6 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold text-slate-800">Rate Limit Utilization (Tier 4)</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">Per-workspace rate limits</span>
-          </div>
-          <table class="w-full text-xs">
-            <thead><tr class="border-b border-slate-100">
-              <th class="text-left py-2 text-[10px] font-semibold text-slate-400 uppercase">Model Tier</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">RPM</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Input TPM</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Output TPM</th>
-              <th class="text-right py-2 text-[10px] font-semibold text-slate-400 uppercase">Peak %</th>
-            </tr></thead>
-            <tbody class="divide-y divide-slate-50">
-              <tr><td class="py-2 font-medium text-slate-700">Opus 4.6</td><td class="text-right tabular-nums">2,847 / 4,000</td><td class="text-right tabular-nums">1.4M / 2M</td><td class="text-right tabular-nums">312K / 400K</td><td class="text-right"><span class="font-semibold text-amber-600">71%</span></td></tr>
-              <tr><td class="py-2 font-medium text-slate-700">Sonnet 4.6</td><td class="text-right tabular-nums">3,120 / 4,000</td><td class="text-right tabular-nums">1.6M / 2M</td><td class="text-right tabular-nums">348K / 400K</td><td class="text-right"><span class="font-semibold text-red-600">87%</span></td></tr>
-              <tr><td class="py-2 font-medium text-slate-700">Haiku 4.5</td><td class="text-right tabular-nums">1,200 / 4,000</td><td class="text-right tabular-nums">800K / 2M</td><td class="text-right tabular-nums">180K / 400K</td><td class="text-right"><span class="font-semibold text-emerald-600">30%</span></td></tr>
-            </tbody>
-          </table>
-          <p class="text-[10px] text-red-500 font-medium mt-2 flex items-center gap-1">
-            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-            Sonnet 4.6 approaching rate limit ceiling. Consider distributing load to Haiku for lightweight tasks.
-          </p>
-        </div>
+      <!-- Footer line -->
+      <div class="shrink-0 flex items-center justify-between text-[8px] text-slate-400 pt-0.5">
+        <span>Powered by Anthropic Admin API, Usage & Cost API, and Claude Code Analytics API</span>
+        <span>Admin API: 25+ endpoints &middot; 6 org roles &middot; SOC 2 Type II &middot; SAML 2.0 SSO</span>
       </div>
-
     </div>
-  </main>
+  </div>
 
   <!-- ============================================================ -->
   <!-- TAB 2: DEVELOPER ACTIVITY -->
   <!-- ============================================================ -->
-  <main id="panel-devs" class="flex-1 fade-in hidden">
-    <div class="max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-4">
+  <div id="panel-devs" class="flex-1 min-h-0 fade-in hidden">
+    <div class="max-w-[1440px] mx-auto px-5 py-2.5 h-full flex flex-col gap-2">
 
       <!-- KPI Row -->
-      <div class="grid grid-cols-5 gap-3">
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Active Developers</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">42</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">of 47 seats (89%)</p>
+      <div class="grid grid-cols-5 gap-2 shrink-0">
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Active Developers</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">42</p>
+          <p class="text-[9px] text-slate-400">of 47 seats (89%)</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Sessions (14d)</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">1,847</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">~44 sessions/dev</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Sessions (14d)</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">1,847</p>
+          <p class="text-[9px] text-slate-400">~44 sessions/dev</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Lines of Code</p>
-          <p class="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">+48,291</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">-12,847 removed</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Lines of Code</p>
+          <p class="text-lg font-extrabold text-emerald-600 tabular-nums leading-tight">+48,291</p>
+          <p class="text-[9px] text-slate-400">-12,847 removed</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">PRs by Claude Code</p>
-          <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">127</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">342 commits attributed</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">PRs by Claude Code</p>
+          <p class="text-lg font-extrabold text-slate-900 tabular-nums leading-tight">127</p>
+          <p class="text-[9px] text-slate-400">342 commits attributed</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-          <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tool Accept Rate</p>
-          <p class="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">86.4%</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">across all tool types</p>
+        <div class="bg-white rounded-lg border border-slate-200/60 px-3 py-2">
+          <p class="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Tool Accept Rate</p>
+          <p class="text-lg font-extrabold text-emerald-600 tabular-nums leading-tight">86.4%</p>
+          <p class="text-[9px] text-slate-400">across all tool types</p>
         </div>
       </div>
 
       <!-- Developer Table -->
-      <div class="bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
+      <div class="bg-white rounded-lg border border-slate-200/60 p-3 flex-1 min-h-0 flex flex-col">
+        <div class="flex items-center justify-between mb-1.5 shrink-0">
           <div>
-            <h2 class="text-sm font-semibold text-slate-800">Per-Developer Metrics</h2>
-            <p class="text-[10px] text-slate-400 mt-0.5">Daily aggregated activity from Claude Code Analytics API</p>
+            <h2 class="text-[11px] font-semibold text-slate-800">Per-Developer Metrics</h2>
           </div>
-          <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">GET /v1/organizations/usage_report/claude_code?starting_at=2026-03-24</span>
+          <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">GET /v1/organizations/usage_report/claude_code?starting_at=2026-03-24</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead><tr class="border-b border-slate-200">
-              <th class="text-left py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Developer</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Sessions</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">LOC Added</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">LOC Removed</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Commits</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">PRs</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Accept Rate</th>
-              <th class="text-right py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Est. Cost</th>
-              <th class="text-left py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Primary Model</th>
-              <th class="text-left py-2.5 px-2 text-[10px] font-semibold text-slate-400 uppercase">Terminal</th>
+        <div class="flex-1 min-h-0 overflow-auto">
+          <table class="w-full text-[10px]">
+            <thead class="sticky top-0 bg-white"><tr class="border-b border-slate-200">
+              <th class="text-left py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Developer</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Sessions</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">LOC +</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">LOC -</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Commits</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">PRs</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Accept %</th>
+              <th class="text-right py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Cost</th>
+              <th class="text-left py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Model</th>
+              <th class="text-left py-1.5 px-1.5 text-[8px] font-semibold text-slate-400 uppercase">Terminal</th>
             </tr></thead>
             <tbody id="dev-table" class="divide-y divide-slate-50"></tbody>
           </table>
         </div>
-        <p class="text-[10px] text-slate-400 mt-3 pt-2 border-t border-slate-100">Showing top 10 by estimated cost. Response fields: actor.email_address, core_metrics.num_sessions, core_metrics.lines_of_code.added, core_metrics.commits_by_claude_code, core_metrics.pull_requests_by_claude_code, model_breakdown[].estimated_cost.amount</p>
+        <p class="text-[8px] text-slate-400 mt-1 pt-1 border-t border-slate-100 shrink-0">Fields: actor.email_address, core_metrics.num_sessions, core_metrics.lines_of_code.added, core_metrics.commits_by_claude_code, model_breakdown[].estimated_cost.amount</p>
       </div>
 
-      <!-- Row 3: Tool Accept Rates + Terminal Distribution + Model Usage -->
-      <div class="grid grid-cols-12 gap-4">
-
-        <!-- Tool Acceptance Rates -->
-        <div class="col-span-5 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-sm font-semibold text-slate-800">Tool Acceptance Rates</h2>
-              <p class="text-[10px] text-slate-400 mt-0.5">Accepted vs rejected tool actions (14-day aggregate)</p>
-            </div>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">tool_actions field</span>
+      <!-- Row 3: Tool Accept + Terminal + Model by Dev -->
+      <div class="grid grid-cols-12 gap-2 shrink-0">
+        <!-- Tool Acceptance -->
+        <div class="col-span-5 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Tool Acceptance Rates</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">tool_actions field</span>
           </div>
-          <div class="space-y-4">
+          <div class="space-y-2">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs font-medium text-slate-700">edit_tool</span><span class="text-xs tabular-nums"><span class="text-emerald-600 font-semibold">87%</span> <span class="text-slate-400">4,218 / 4,849</span></span></div>
-              <div class="w-full bg-red-100 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-emerald-500" style="width: 87%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] font-medium text-slate-700">edit_tool</span><span class="text-[10px] tabular-nums"><span class="text-emerald-600 font-semibold">87%</span> <span class="text-slate-400">4,218 / 4,849</span></span></div>
+              <div class="w-full bg-red-100 rounded-full h-2"><div class="h-2 rounded-full bg-emerald-500" style="width: 87%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs font-medium text-slate-700">write_tool</span><span class="text-xs tabular-nums"><span class="text-emerald-600 font-semibold">92%</span> <span class="text-slate-400">2,944 / 3,200</span></span></div>
-              <div class="w-full bg-red-100 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-emerald-500" style="width: 92%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] font-medium text-slate-700">write_tool</span><span class="text-[10px] tabular-nums"><span class="text-emerald-600 font-semibold">92%</span> <span class="text-slate-400">2,944 / 3,200</span></span></div>
+              <div class="w-full bg-red-100 rounded-full h-2"><div class="h-2 rounded-full bg-emerald-500" style="width: 92%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs font-medium text-slate-700">multi_edit_tool</span><span class="text-xs tabular-nums"><span class="text-amber-600 font-semibold">79%</span> <span class="text-slate-400">1,501 / 1,900</span></span></div>
-              <div class="w-full bg-red-100 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-amber-400" style="width: 79%"></div></div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] font-medium text-slate-700">multi_edit_tool</span><span class="text-[10px] tabular-nums"><span class="text-amber-600 font-semibold">79%</span> <span class="text-slate-400">1,501 / 1,900</span></span></div>
+              <div class="w-full bg-red-100 rounded-full h-2"><div class="h-2 rounded-full bg-amber-400" style="width: 79%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between mb-1"><span class="text-xs font-medium text-slate-700">notebook_edit_tool</span><span class="text-xs tabular-nums"><span class="text-emerald-600 font-semibold">91%</span> <span class="text-slate-400">328 / 360</span></span></div>
-              <div class="w-full bg-red-100 rounded-full h-2.5"><div class="h-2.5 rounded-full bg-emerald-500" style="width: 91%"></div></div>
-            </div>
-          </div>
-          <p class="text-[10px] text-amber-600 font-medium mt-3 flex items-center gap-1">
-            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
-            multi_edit_tool rejection rate elevated (21%). May indicate prompt quality issues in bulk refactoring tasks.
-          </p>
-        </div>
-
-        <!-- Terminal Distribution -->
-        <div class="col-span-3 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Terminal Types</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">terminal_type field</span>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">vscode</span><span class="text-xs font-semibold tabular-nums">55%</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-2"><div class="h-2 rounded-full bg-blue-500" style="width: 55%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">23 developers</p>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">iTerm.app</span><span class="text-xs font-semibold tabular-nums">24%</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-2"><div class="h-2 rounded-full bg-violet-500" style="width: 24%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">10 developers</p>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">tmux</span><span class="text-xs font-semibold tabular-nums">14%</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-2"><div class="h-2 rounded-full bg-teal-500" style="width: 14%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">6 developers</p>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span class="text-xs text-slate-600">Terminal.app</span><span class="text-xs font-semibold tabular-nums">7%</span></div>
-              <div class="w-full bg-slate-100 rounded-full h-2"><div class="h-2 rounded-full bg-slate-400" style="width: 7%"></div></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">3 developers</p>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] font-medium text-slate-700">notebook_edit_tool</span><span class="text-[10px] tabular-nums"><span class="text-emerald-600 font-semibold">91%</span> <span class="text-slate-400">328 / 360</span></span></div>
+              <div class="w-full bg-red-100 rounded-full h-2"><div class="h-2 rounded-full bg-emerald-500" style="width: 91%"></div></div>
             </div>
           </div>
         </div>
 
-        <!-- Model Usage by Developer -->
-        <div class="col-span-4 bg-white rounded-xl border border-slate-200/60 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-slate-800">Model Usage by Cost</h2>
-            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100">model_breakdown[]</span>
+        <!-- Terminal Types -->
+        <div class="col-span-3 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Terminal Types</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">terminal_type</span>
           </div>
-          <div class="space-y-3" id="model-usage-devs">
-            <!-- Top 5 devs with stacked model bars -->
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">vscode</span><span class="text-[10px] font-semibold tabular-nums">55% <span class="text-slate-400 font-normal">(23)</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-blue-500" style="width: 55%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">iTerm.app</span><span class="text-[10px] font-semibold tabular-nums">24% <span class="text-slate-400 font-normal">(10)</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-violet-500" style="width: 24%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">tmux</span><span class="text-[10px] font-semibold tabular-nums">14% <span class="text-slate-400 font-normal">(6)</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-teal-500" style="width: 14%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600">Terminal.app</span><span class="text-[10px] font-semibold tabular-nums">7% <span class="text-slate-400 font-normal">(3)</span></span></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="h-1.5 rounded-full bg-slate-400" style="width: 7%"></div></div>
+            </div>
           </div>
-          <div class="flex items-center gap-4 mt-4 pt-3 border-t border-slate-100">
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-sky-500"></div><span class="text-[10px] text-slate-500">Sonnet 4.6</span></div>
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-violet-500"></div><span class="text-[10px] text-slate-500">Opus 4.6</span></div>
-            <div class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 rounded-sm bg-teal-500"></div><span class="text-[10px] text-slate-500">Haiku 4.5</span></div>
+        </div>
+
+        <!-- Model Usage by Dev -->
+        <div class="col-span-4 bg-white rounded-lg border border-slate-200/60 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-semibold text-slate-800">Model Usage by Cost</h2>
+            <span class="api-pill font-mono bg-slate-50 text-slate-400 px-1.5 py-0.5 rounded border border-slate-100">model_breakdown[]</span>
+          </div>
+          <div class="space-y-2" id="model-usage-devs"></div>
+          <div class="flex items-center gap-3 mt-2 pt-1.5 border-t border-slate-100">
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-sky-500"></div><span class="text-[8px] text-slate-500">Sonnet</span></div>
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-violet-500"></div><span class="text-[8px] text-slate-500">Opus</span></div>
+            <div class="flex items-center gap-1"><div class="w-2 h-2 rounded-sm bg-teal-500"></div><span class="text-[8px] text-slate-500">Haiku</span></div>
           </div>
         </div>
       </div>
 
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200/60 mt-auto">
-    <div class="max-w-[1440px] mx-auto px-6 py-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-slate-700">Enterprise Governance Console</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Powered by Anthropic Admin API, Usage & Cost API, and Claude Code Analytics API. Mock data for demonstration.</p>
-        </div>
-        <div class="flex items-center gap-4 text-[10px] text-slate-400">
-          <span>Admin API: 25+ endpoints</span>
-          <span>&middot;</span>
-          <span>6 org roles</span>
-          <span>&middot;</span>
-          <span>SOC 2 Type II</span>
-          <span>&middot;</span>
-          <span>SAML 2.0 SSO</span>
-        </div>
+      <!-- Footer line -->
+      <div class="shrink-0 flex items-center justify-between text-[8px] text-slate-400 pt-0.5">
+        <span>Powered by Anthropic Admin API, Usage & Cost API, and Claude Code Analytics API</span>
+        <span>Admin API: 25+ endpoints &middot; 6 org roles &middot; SOC 2 Type II &middot; SAML 2.0 SSO</span>
       </div>
     </div>
-  </footer>
+  </div>
 
   <script>
-    // ============================================================
-    // MOCK DATA (shaped like real Anthropic API responses)
-    // ============================================================
-
     const DAILY_USAGE = [
       { date: 'Mar 24', uncached: 8.2, cache_read: 3.1, cache_creation: 1.2, output: 5.8 },
       { date: 'Mar 25', uncached: 9.4, cache_read: 3.8, cache_creation: 1.4, output: 6.7 },
@@ -564,112 +459,70 @@
       { name: 'm.johnson', sonnet: 694, opus: 128, haiku: 72 },
     ];
 
-    // ============================================================
-    // RENDERING
-    // ============================================================
-
     function switchTab(tab) {
       document.getElementById('panel-usage').classList.toggle('hidden', tab !== 'usage');
       document.getElementById('panel-devs').classList.toggle('hidden', tab !== 'devs');
-      document.getElementById('tab-usage').className = tab === 'usage' ? 'tab-active pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer' : 'tab-inactive pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer';
-      document.getElementById('tab-devs').className = tab === 'devs' ? 'tab-active pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer' : 'tab-inactive pb-2.5 pt-1 text-xs tracking-wide transition-all cursor-pointer';
+      document.getElementById('tab-usage').className = tab === 'usage' ? 'tab-active pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer' : 'tab-inactive pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer';
+      document.getElementById('tab-devs').className = tab === 'devs' ? 'tab-active pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer' : 'tab-inactive pb-1.5 text-[11px] tracking-wide transition-all cursor-pointer';
     }
 
     function renderDailyChart() {
       const chart = document.getElementById('daily-chart');
       const maxTotal = Math.max(...DAILY_USAGE.map(d => d.uncached + d.cache_read + d.cache_creation + d.output));
-
       chart.innerHTML = DAILY_USAGE.map(d => {
         const total = d.uncached + d.cache_read + d.cache_creation + d.output;
         const h = (total / maxTotal) * 100;
-        const uncachedH = (d.uncached / total) * h;
-        const cacheReadH = (d.cache_read / total) * h;
-        const cacheCreationH = (d.cache_creation / total) * h;
-        const outputH = (d.output / total) * h;
-        const isWeekend = d.date.includes('29') || d.date.includes('30') || d.date.includes('5');
-
-        return `
-          <div class="flex-1 flex flex-col items-center gap-1">
-            <div class="w-full flex flex-col-reverse items-stretch" style="height: 140px;">
-              <div class="bg-slate-700 rounded-t-[1px]" style="height: ${uncachedH}%"></div>
-              <div class="bg-indigo-400" style="height: ${cacheReadH}%"></div>
-              <div class="bg-violet-300" style="height: ${cacheCreationH}%"></div>
-              <div class="bg-claude-400 rounded-b-[1px]" style="height: ${outputH}%"></div>
-            </div>
-            <span class="text-[9px] text-slate-400 ${isWeekend ? 'text-slate-300' : ''}">${d.date.split(' ')[1]}</span>
-          </div>
-        `;
+        const pcts = [
+          { h: (d.uncached / total) * h, c: 'bg-slate-700' },
+          { h: (d.cache_read / total) * h, c: 'bg-indigo-400' },
+          { h: (d.cache_creation / total) * h, c: 'bg-violet-300' },
+          { h: (d.output / total) * h, c: 'bg-claude-400' },
+        ];
+        return `<div class="flex-1 flex flex-col items-center gap-0.5">
+          <div class="w-full flex flex-col-reverse items-stretch flex-1">${pcts.map(p => `<div class="${p.c}" style="height:${p.h}%"></div>`).join('')}</div>
+          <span class="text-[8px] text-slate-400 leading-none">${d.date.split(' ')[1]}</span>
+        </div>`;
       }).join('');
     }
 
     function renderDevTable() {
       const tbody = document.getElementById('dev-table');
-      const modelColors = {
-        'claude-opus-4-6': 'bg-violet-50 text-violet-700',
-        'claude-sonnet-4-6': 'bg-sky-50 text-sky-700',
-        'claude-haiku-4-5-20251001': 'bg-teal-50 text-teal-700',
-      };
-      const modelLabels = {
-        'claude-opus-4-6': 'Opus 4.6',
-        'claude-sonnet-4-6': 'Sonnet 4.6',
-        'claude-haiku-4-5-20251001': 'Haiku 4.5',
-      };
-
+      const mc = { 'claude-opus-4-6': ['bg-violet-50 text-violet-700', 'Opus'], 'claude-sonnet-4-6': ['bg-sky-50 text-sky-700', 'Sonnet'], 'claude-haiku-4-5-20251001': ['bg-teal-50 text-teal-700', 'Haiku'] };
       tbody.innerHTML = DEVELOPERS.map((d, i) => {
-        const acceptColor = d.accept >= 85 ? 'text-emerald-600' : d.accept >= 80 ? 'text-amber-600' : 'text-red-600';
-        const mc = modelColors[d.model] || 'bg-slate-50 text-slate-600';
-        const ml = modelLabels[d.model] || d.model;
-
-        return `
-          <tr class="hover:bg-slate-50/50">
-            <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">${i + 1}</div>
-                <span class="font-medium text-slate-700">${d.email}</span>
-              </div>
-            </td>
-            <td class="text-right px-2 tabular-nums">${d.sessions}</td>
-            <td class="text-right px-2 tabular-nums text-emerald-600 font-medium">+${d.loc_added.toLocaleString()}</td>
-            <td class="text-right px-2 tabular-nums text-red-400">-${d.loc_removed.toLocaleString()}</td>
-            <td class="text-right px-2 tabular-nums">${d.commits}</td>
-            <td class="text-right px-2 tabular-nums">${d.prs}</td>
-            <td class="text-right px-2 tabular-nums ${acceptColor} font-semibold">${d.accept}%</td>
-            <td class="text-right px-2 tabular-nums font-semibold">$${d.cost.toLocaleString()}</td>
-            <td class="px-2"><span class="text-[10px] font-medium px-1.5 py-0.5 rounded ${mc}">${ml}</span></td>
-            <td class="px-2 text-slate-400">${d.terminal}</td>
-          </tr>
-        `;
+        const [cls, lbl] = mc[d.model] || ['bg-slate-50 text-slate-600', d.model];
+        const ac = d.accept >= 85 ? 'text-emerald-600' : d.accept >= 80 ? 'text-amber-600' : 'text-red-600';
+        return `<tr class="hover:bg-slate-50/50">
+          <td class="py-1.5 px-1.5"><div class="flex items-center gap-1.5"><div class="w-4 h-4 rounded-full bg-slate-100 flex items-center justify-center text-[8px] font-bold text-slate-500">${i+1}</div><span class="font-medium text-slate-700">${d.email}</span></div></td>
+          <td class="text-right px-1.5 tabular-nums">${d.sessions}</td>
+          <td class="text-right px-1.5 tabular-nums text-emerald-600 font-medium">+${d.loc_added.toLocaleString()}</td>
+          <td class="text-right px-1.5 tabular-nums text-red-400">-${d.loc_removed.toLocaleString()}</td>
+          <td class="text-right px-1.5 tabular-nums">${d.commits}</td>
+          <td class="text-right px-1.5 tabular-nums">${d.prs}</td>
+          <td class="text-right px-1.5 tabular-nums ${ac} font-semibold">${d.accept}%</td>
+          <td class="text-right px-1.5 tabular-nums font-semibold">$${d.cost.toLocaleString()}</td>
+          <td class="px-1.5"><span class="text-[8px] font-medium px-1 py-0.5 rounded ${cls}">${lbl}</span></td>
+          <td class="px-1.5 text-slate-400">${d.terminal}</td>
+        </tr>`;
       }).join('');
     }
 
     function renderModelByDev() {
-      const container = document.getElementById('model-usage-devs');
+      const c = document.getElementById('model-usage-devs');
       const maxCost = Math.max(...MODEL_COST_BY_DEV.map(d => d.sonnet + d.opus + d.haiku));
-
-      container.innerHTML = MODEL_COST_BY_DEV.map(d => {
-        const total = d.sonnet + d.opus + d.haiku;
-        const sonnetPct = (d.sonnet / total) * 100;
-        const opusPct = (d.opus / total) * 100;
-        const haikuPct = (d.haiku / total) * 100;
-        const barWidth = (total / maxCost) * 100;
-
-        return `
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-xs text-slate-600 font-medium">${d.name}</span>
-              <span class="text-[10px] tabular-nums text-slate-400">$${total.toLocaleString()}</span>
-            </div>
-            <div class="w-full bg-slate-100 rounded-full h-3 flex overflow-hidden" style="width: ${barWidth}%">
-              <div class="h-3 bg-sky-500" style="width: ${sonnetPct}%"></div>
-              <div class="h-3 bg-violet-500" style="width: ${opusPct}%"></div>
-              <div class="h-3 bg-teal-500" style="width: ${haikuPct}%"></div>
-            </div>
+      c.innerHTML = MODEL_COST_BY_DEV.map(d => {
+        const t = d.sonnet + d.opus + d.haiku;
+        const w = (t / maxCost) * 100;
+        return `<div>
+          <div class="flex justify-between mb-0.5"><span class="text-[10px] text-slate-600 font-medium">${d.name}</span><span class="text-[8px] tabular-nums text-slate-400">$${t.toLocaleString()}</span></div>
+          <div class="bg-slate-100 rounded-full h-2.5 flex overflow-hidden" style="width:${w}%">
+            <div class="h-2.5 bg-sky-500" style="width:${(d.sonnet/t)*100}%"></div>
+            <div class="h-2.5 bg-violet-500" style="width:${(d.opus/t)*100}%"></div>
+            <div class="h-2.5 bg-teal-500" style="width:${(d.haiku/t)*100}%"></div>
           </div>
-        `;
+        </div>`;
       }).join('');
     }
 
-    // Initialize
     renderDailyChart();
     renderDevTable();
     renderModelByDev();
